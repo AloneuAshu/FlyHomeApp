@@ -1,0 +1,13 @@
+<div class="status-container">
+  <h2>Your Reservation Status</h2>
+  <div *ngIf="reservation">
+    <p><strong>Date:</strong> {{ reservation.date }}</p>
+    <p><strong>From:</strong> {{ reservation.fromCity }}</p>
+    <p><strong>To:</strong> {{ reservation.toCity }}</p>
+    <p><strong>Passengers:</strong> {{ reservation.numPassengers }}</p>
+    <p><strong>Status:</strong> <span [ngClass]="reservation.status">{{ reservation.status }}</span></p>
+  </div>
+  <div *ngIf="!reservation">
+    <p>No reservation found.</p>
+  </div>
+</div>

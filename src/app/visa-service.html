@@ -1,0 +1,71 @@
+<div class="visa-service-card">
+    <h2>Visa Services</h2>
+
+    <div class="visa-option">
+        <img src="https://cdn-icons-png.flaticon.com/512/201/201623.png" alt="Tourist Visa" />
+        <h3>Tourist Visa</h3>
+        <p>Explore new destinations with easy tourist visa applications.</p>
+        <button (click)="openPopup('tourist')">Apply Now</button>
+    </div>
+
+    <div class="visa-option">
+        <img src="https://cdn-icons-png.flaticon.com/512/4472/4472483.png" alt="Business Visa" />
+        <h3>Business Visa</h3>
+        <p>Get fast-track access for your business travel needs.</p>
+        <button (click)="openPopup('business')">Apply Now</button>
+    </div>
+
+    <div class="visa-option">
+        <img src="https://cdn-icons-png.flaticon.com/512/2607/2607516.png" alt="Student Visa" />
+        <h3>Student Visa</h3>
+        <p>Pave your way to academic success abroad.</p>
+        <button (click)="openPopup('student')">Apply Now</button>
+    </div>
+</div>
+
+<!-- Common Popup -->
+<div class="visa-popup" *ngIf="activePopup">
+  <div class="popup-content">
+    <h3>{{ getPopupTitle() }}</h3>
+    <form [formGroup]="visaForm" (ngSubmit)="submitForm()">
+      <label>Name:</label>
+      <input type="text" placeholder="Full Name" formControlName="name" /><br />
+
+      <label>Passport Number:</label>
+      <input type="text" placeholder="ABC123456" formControlName="passportNumber" /><br />
+      <div *ngIf="visaForm.get('passportNumber')?.invalid && visaForm.get('passportNumber')?.touched">
+        <small style="color: red">Enter a valid passport number.</small>
+      </div>
+
+
+      <label>Email:</label>
+      <input type="email" placeholder="you@example.com" formControlName="email" /><br />
+      <div *ngIf="visaForm.get('email')?.invalid && visaForm.get('email')?.touched">
+        <small style="color: red">Enter a valid email address.</small>
+      </div>
+
+
+      <div *ngIf="activePopup === 'student'">
+        <label>University:</label>
+        <input type="text" placeholder="University name" formControlName="university" />
+      </div>
+
+      <div *ngIf="activePopup === 'business'">
+        <label>Company Name:</label>
+        <input type="text" placeholder="Company" formControlName="companyName" />
+      </div>
+
+      <div *ngIf="activePopup === 'tourist'">
+        <label>Destination:</label>
+        <input type="text" placeholder="Country" formControlName="destination" />
+      </div>
+
+      <label>Upload Documents:</label>
+      <input type="file" multiple (change)="onFileChange($event)" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" /><br />
+      <small>You can upload multiple files (PDF, images, Word docs)</small><br /><br />
+
+      <button type="submit" [disabled]="visaForm.invalid">Submit</button>
+      <button type="button" (click)="closePopup()">Cancel</button>
+    </form>
+  </div>
+</div>

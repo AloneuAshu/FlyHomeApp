@@ -1,12 +1,9 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+// ...existing imports...
+import { bootstrapApplication } from '@angular/platform-browser';
+import { LandingPageComponent } from './landing-page.component';
+import { routes } from './app.routes';
+import { provideRouter } from '@angular/router';
 
-@Component({
-  selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
-})
-export class App {
-  protected readonly title = signal('FlyHomeApp');
-}
+bootstrapApplication(LandingPageComponent, {
+  providers: [provideRouter(routes)]
+});

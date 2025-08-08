@@ -1,0 +1,121 @@
+// Flying home theme
+// Responsive container
+.landing-container {
+  padding: 2rem;
+  background: rgba(255,255,255,0.85);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  max-width: 800px;
+  margin: 3rem auto;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .landing-container {
+    padding: 1rem;
+    margin: 1rem auto;
+    max-width: 98vw;
+    border-radius: 10px;
+  }
+  .calendar-view table {
+    font-size: 0.95rem;
+  }
+  .calendar-header {
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+    align-items: flex-end !important;
+  }
+  .live-counts {
+    font-size: 1rem;
+    padding: 1rem;
+  }
+}
+
+.calendar-view table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255,255,255,0.95);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.calendar-view th, .calendar-view td {
+  padding: 0.75rem;
+  text-align: center;
+  font-size: 1.1rem;
+}
+.calendar-view th {
+  background: #1976d2;
+  color: #fff;
+  font-weight: 600;
+}
+.calendar-view td {
+  background: #e3f2fd;
+}
+
+.calendar-view button {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.calendar-view button:disabled {
+  background: #e0e0e0;
+  color: #888;
+  cursor: not-allowed;
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+.calendar-view button:hover:not(:disabled) {
+  background: #1565c0;
+}
+
+.live-counts {
+  margin-top: 2rem;
+  background: rgba(255,255,255,0.95);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 1.5rem;
+  font-size: 1.1rem;
+}
+.live-counts span {
+  font-weight: bold;
+  color: #1976d2;
+}
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.metric-card {
+  background: rgba(255,255,255,0.95);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 1.2rem;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.metric-card p {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.metric-card span {
+  font-weight: bold;
+  color: #1976d2;
+  font-size: 1.2rem;
+}
+.metric-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 0.5rem;
+}

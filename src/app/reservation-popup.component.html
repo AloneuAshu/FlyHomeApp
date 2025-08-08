@@ -1,0 +1,28 @@
+<div class="popup-overlay">
+    <div class="popup-container">
+        <h2>Reservation for Date: {{ selectedDate }}</h2>
+        <form (ngSubmit)="submitReservation()">
+          <label>From City: <span style="color:red">*</span></label>
+            <input type="text" [(ngModel)]="fromCity" name="fromCity" required>
+            <label>To City: <span style="color:red">*</span></label>
+            <input type="text" [(ngModel)]="toCity" name="toCity" required>
+            <label>Name: <span style="color:red">*</span></label>
+            <input type="text" [(ngModel)]="userName" name="userName" required>
+            <label>Phone Number: <span style="color:red">*</span></label>
+            <input type="tel" [(ngModel)]="phoneNumber" name="phoneNumber" required pattern="[0-9]*" inputmode="numeric" #phoneInput="ngModel" (blur)="checkPhoneNumber()">
+            <div *ngIf="phoneInput.invalid && phoneInput.touched" style="color:red; font-size:0.9rem;">
+              Phone number must be numeric.
+            </div>
+            
+            <label>Number of Passengers: <span style="color:red">*</span></label>
+            <input type="number" [(ngModel)]="numPassengers" name="numPassengers" required min="1">
+            <button type="submit" [disabled]="!fromCity || !toCity || !numPassengers || !phoneNumber || !userName">
+                Submit
+            </button>
+            <button type="button" (click)="closePopupHandler()">Cancel</button>
+            <button *ngIf="phoneExistsInDb" type="button" (click)="goToStatus()" style="margin-left: 0.5rem; background: #1976d2; color: #fff; border-radius: 4px; border: none; padding: 0.5rem 1rem; cursor: pointer;">
+              View Status
+            </button>
+        </form>
+    </div>
+</div>

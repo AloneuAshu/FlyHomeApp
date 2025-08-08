@@ -1,0 +1,56 @@
+<div class="landing-container">
+
+  <!-- Calendar View -->
+  <div class="calendar-view">
+    <!-- Month view calendar grid -->
+    <div class="calendar-header"
+      style="display: flex; justify-content: flex-end; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+      <button (click)="prevMonth()" [disabled]="isCurrentMonth()">&#8592;</button>
+      <span style="font-weight: 600; font-size: 1.2rem; min-width: 120px; text-align: right;">{{ currentYear }} - {{
+        currentMonth + 1 | number:'2.0' }}</span>
+      <button (click)="nextMonth()">&#8594;</button>
+    </div>
+    <table>
+      <tr>
+        <th *ngFor="let day of ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']">{{day}}</th>
+      </tr>
+      <tr *ngFor="let week of weeks">
+        <td *ngFor="let day of week">
+          <button *ngIf="day" [disabled]="isPastDate(day)" (click)="openReservationPopup(day)">{{ day }}</button>
+          <span *ngIf="!day">&nbsp;</span>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="metrics-grid">
+   <div class="metric-card" (click)="navigateToVisa()" style="cursor: pointer;">
+  <img src="https://cdn-icons-png.flaticon.com/512/1243/1243566.png" alt="Visa Icon" class="metric-icon" />
+  <p>Visa Service</p>
+</div>
+
+
+    <div class="metric-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3486/3486979.png" alt="Promotions Icon" class="metric-icon" />
+      <p>Promotions</p>
+      <span></span>
+    </div>
+    <div class="metric-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/6895/6895211.png" alt="Best Offer Icon" class="metric-icon" />
+      <p>Best Offer Fare</p>
+      <span></span>
+    </div>
+    <div class="metric-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/8643/8643765.png" alt="Contact Us Icon" class="metric-icon" />
+      <p>Contact Us</p>
+      <span>
+        📞 <a href="tel:+919123456789">+91 91234 56789</a><br />
+        📧 <a href="mailto:support@flyhome.in">support&#64;flyhome.in</a>
+      </span>
+
+    </div>
+  </div>
+</div>
+
+<app-reservation-popup *ngIf="showPopup" [selectedDate]="selectedDate" [show]="showPopup" (closePopup)="closePopup()">
+</app-reservation-popup>
